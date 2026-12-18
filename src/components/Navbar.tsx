@@ -66,23 +66,34 @@ export function Navbar({ onSelectService }: NavbarProps) {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const scrollToTarget = (id: string) => {
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerOffset = 80;
+    const targetTop =
+      target.getBoundingClientRect().top + window.scrollY - headerOffset;
+    window.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth",
+    });
+  };
+
   const handleNavClick = (href: string, id: string) => {
     setActiveSection(id);
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
-    const target = document.getElementById(href.replace("#", ""));
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const targetId = href.replace("#", "");
+    requestAnimationFrame(() => {
+      scrollToTarget(targetId);
+    });
   };
 
   const handleServicePick = (serviceId: string) => {
     setServicesDropdownOpen(false);
     setMobileMenuOpen(false);
-    const servicesEl = document.getElementById("services");
-    if (servicesEl) {
-      servicesEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    requestAnimationFrame(() => {
+      scrollToTarget("services");
+    });
     onSelectService?.(serviceId);
   };
 
@@ -169,7 +180,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
                         >
                           <div className="bg-white rounded-2xl shadow-xl border border-[#DDF2FF] p-2 max-h-[70vh] overflow-y-auto">
                             <p className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#18B9B0]">
-                              11 Home Care Services
+                              {siteConfig.servicesSection.services.length} Home Care Services
                             </p>
                             {siteConfig.servicesSection.services.map(
                               (service) => (
@@ -249,15 +260,15 @@ export function Navbar({ onSelectService }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Collapsible Menu */}
+      {/* Mobile Collapsible Menu (overlay positioned below header so sticky height stays constant) */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            className="lg:hidden overflow-hidden bg-white border-t border-[#DDF2FF] shadow-lg"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18 }}
+            className="lg:hidden absolute left-0 right-0 top-full z-50 bg-white border-t border-[#DDF2FF] shadow-[0_20px_45px_rgba(7,59,120,0.16)] max-h-[calc(100vh-80px)] overflow-y-auto"
           >
             <nav
               className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1.5"
@@ -266,21 +277,18 @@ export function Navbar({ onSelectService }: NavbarProps) {
               {siteConfig.navigation.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
-                  <a
+                  <button
                     key={item.id}
-                    href={item.href}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.href, item.id);
-                    }}
-                    className={`px-4 py-3 rounded-xl text-base font-semibold transition-colors ${
+                    type="button"
+                    onClick={() => handleNavClick(item.href, item.id)}
+                    className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-colors cursor-pointer ${
                       isActive
                         ? "bg-[#073B78] text-white"
-                        : "text-[#073B78] hover:bg-[#F4FAFF]"
+                        : "text-[#073B78] hover:bg-[#F4FAFF] active:bg-[#DDF2FF]"
                     }`}
                   >
                     {item.label}
-                  </a>
+                  </button>
                 );
               })}
 
@@ -290,14 +298,7 @@ export function Navbar({ onSelectService }: NavbarProps) {
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#073B78] text-white font-semibold py-3 px-5 rounded-full shadow-md"
                 >
                   <Phone className="w-4 h-4 text-[#18B9B0]" />
-                  <span>Call Now — 8925420964</span>
-                </a>
-                <a
-                  href={siteConfig.contact.phones[1].href}
-                  className="w-full inline-flex items-center justify-center gap-2 bg-[#F4FAFF] text-[#073B78] border border-[#DDF2FF] font-semibold py-2.5 px-5 rounded-full text-sm"
-                >
-                  <Phone className="w-4 h-4 text-[#18B9B0]" />
-                  <span>Alternate: 7010918488</span>
+                  <span>Call Now — {siteConfig.contact.phones[0].display}</span>
                 </a>
               </div>
             </nav>

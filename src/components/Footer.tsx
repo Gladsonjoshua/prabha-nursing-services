@@ -132,7 +132,7 @@ export function Footer({ onSelectService }: FooterProps) {
                   }}
                   className="text-xs font-bold text-[#18B9B0] hover:underline"
                 >
-                  View All 11 Services →
+                  View All {siteConfig.servicesSection.services.length} Services →
                 </a>
               </li>
             </ul>

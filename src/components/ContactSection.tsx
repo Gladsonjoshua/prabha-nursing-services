@@ -90,7 +90,7 @@ export function ContactSection() {
                 </div>
                 <div>
                   <p className="text-xs font-bold uppercase tracking-wider text-[#9FE7E3]">
-                    Phone Numbers
+                    Phone Number
                   </p>
                   <div className="flex flex-col gap-1 mt-1">
                     {phones.map((phone) => (
@@ -169,8 +169,7 @@ export function ContactSection() {
                   </button>
                   <p className="text-[11px] text-[#DDF2FF]/75 text-center">
                     WhatsApp link remains inactive until the official number is
-                    confirmed. Please call {phones[0].display} or{" "}
-                    {phones[1].display}.
+                    confirmed. Please call {phones[0].display}.
                   </p>
                 </div>
               )}

@@ -3,7 +3,8 @@ export interface NursingServiceItem {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  careFocus: string[];
+  whatItIncludes: string[];
+  benefits: string[];
   iconName:
     | "Home"
     | "Users"
@@ -14,9 +15,9 @@ export interface NursingServiceItem {
     | "Hospital"
     | "Accessibility"
     | "Bandage"
-    | "Activity"
-    | "Ambulance";
+    | "Activity";
   image: string;
+  imageAlt: string;
 }
 
 export interface TestimonialItem {
@@ -51,11 +52,6 @@ export const siteConfig = {
         href: "tel:8925420964",
         isPrimary: true,
       },
-      {
-        display: "7010918488",
-        href: "tel:7010918488",
-        isPrimary: false,
-      },
     ],
     primaryCallHref: "tel:8925420964",
     email: {
@@ -77,15 +73,12 @@ export const siteConfig = {
     },
     /**
      * WhatsApp Configuration:
-     * Leave `isConfirmed: false` and `number: ""` until the intended WhatsApp
-     * number (e.g. "91925420964" or "918925420964") is confirmed.
-     * Setting `isConfirmed: true` with a valid country-prefixed digits-only
-     * number automatically activates all WhatsApp buttons site-wide.
+     * Activated using India country code + confirmed contact number 8925420964.
      */
     whatsapp: {
-      number: "",
-      isConfirmed: false,
-      pendingLabel: "WhatsApp (Number pending confirmation)",
+      number: "918925420964",
+      isConfirmed: true,
+      pendingLabel: "Chat on WhatsApp",
       defaultMessage:
         "Hello Prabha Nursing Services, I would like to inquire about home nursing care.",
     },
@@ -120,14 +113,21 @@ export const siteConfig = {
         shortDescription:
           "Dedicated 24-hour and shift-based nursing support in the comfort of your home.",
         fullDescription:
-          "Reliable, attentive nursing care delivered right at home in Chennai so patients can recover and rest comfortably surrounded by family.",
-        careFocus: [
-          "Day, night, and 24-hour shift care",
-          "Vital signs and medication reminders",
-          "Daily hygiene and comfort support",
+          "Prabha Nursing Services brings dependable, attentive nursing care directly to your home in Chennai. Whether your loved one needs daytime assistance, overnight monitoring, or round-the-clock support, our team ensures consistent, respectful bedside care.",
+        whatItIncludes: [
+          "Daytime, night-shift, and 24-hour home nursing support",
+          "Regular vital signs checking (temperature, pulse, B.P.)",
+          "Timely medication reminders and routine care logs",
+          "Personal hygiene, grooming, and daily comfort assistance",
+        ],
+        benefits: [
+          "Patients rest and recover in familiar home surroundings",
+          "Reduces the stress of frequent hospital visits for routine care",
+          "Gives family members reliable peace of mind around the clock",
         ],
         iconName: "Home",
         image: "/images/hero-nurse-elderly.jpg",
+        imageAlt: "Female home nurse caring for an elderly patient at home",
       },
       {
         id: "elderly-care",
@@ -135,14 +135,22 @@ export const siteConfig = {
         shortDescription:
           "Respectful daily assistance, companionship, and health monitoring for seniors.",
         fullDescription:
-          "Gentle, dignified support tailored to older adults who need help with daily routines, mobility, meals, and routine health checks at home.",
-        careFocus: [
-          "Mobility and fall-prevention support",
-          "Routine blood pressure & sugar checks",
-          "Warm companionship and daily assistance",
+          "Warm, dignified home support tailored to senior citizens who benefit from steady assistance with everyday routines, gentle mobility support, routine health monitoring, and caring companionship.",
+        whatItIncludes: [
+          "Daily personal care, bathing, and dressing assistance",
+          "Safe walking, transfer, and fall-prevention support",
+          "Routine blood pressure, temperature, and sugar checking",
+          "Friendly conversation, meal reminders, and attentive companionship",
+        ],
+        benefits: [
+          "Preserves dignity and comfort in the senior's own home",
+          "Helps prevent loneliness with calm, respectful companionship",
+          "Supports working family members with dependable daytime or 24-hour care",
         ],
         iconName: "Users",
         image: "/images/elderly-home-care.jpg",
+        imageAlt:
+          "Nurse checking blood pressure and assisting an elderly person at home",
       },
       {
         id: "tracheostomy-care",
@@ -150,14 +158,22 @@ export const siteConfig = {
         shortDescription:
           "Careful airway hygiene, suctioning support, and attentive monitoring at home.",
         fullDescription:
-          "Attentive home nursing support focused on keeping tracheostomy sites clean, comfortable, and closely observed around the clock.",
-        careFocus: [
-          "Tube site cleaning and dressing care",
-          "Airway hygiene and secretion management",
-          "Continuous comfort observation",
+          "Focused home nursing assistance for patients with a tracheostomy, centered on clean airway hygiene, gentle site dressing, oxygen-saturation observation, and calm comfort support at home.",
+        whatItIncludes: [
+          "Clean tracheostomy tube site care and dressing changes",
+          "Gentle secretion management and suctioning assistance",
+          "Nebulization support and oxygen-level monitoring",
+          "Continuous comfort observation and prompt family updates",
+        ],
+        benefits: [
+          "Helps keep the airway clean and comfortable at home",
+          "Reduces anxiety for families managing airway care routines",
+          "Consistent monitoring supports calmer rest day and night",
         ],
         iconName: "HeartPulse",
-        image: "/images/about-nursing-hands.jpg",
+        image: "/images/tracheostomy-care.jpg",
+        imageAlt:
+          "Clinical pulse oximeter and airway comfort monitoring equipment",
       },
       {
         id: "bed-ridden-care",
@@ -165,14 +181,22 @@ export const siteConfig = {
         shortDescription:
           "Compassionate bedside care, turning schedules, hygiene, and comfort assistance.",
         fullDescription:
-          "Full-time bedside nursing assistance designed to keep bedridden patients comfortable, clean, well-nourished, and cared for with dignity.",
-        careFocus: [
-          "Regular repositioning and pressure care",
-          "Sponge bath, grooming & diaper changing",
-          "Feeding support and daily comfort routines",
+          "Gentle, full-time bedside support designed to keep bedridden patients clean, nourished, comfortable, and cared for with patience and dignity throughout the day and night.",
+        whatItIncludes: [
+          "Scheduled repositioning and turning for comfort",
+          "Sponge bathing, linen changing, and diaper changing",
+          "Feeding support including Ryles tube feeding routines",
+          "Regular vital checks and attentive bedside presence",
+        ],
+        benefits: [
+          "Supports skin comfort and hygiene for long-term bed rest",
+          "Relieves physical strain on family caregivers at home",
+          "Ensures gentle, patient-paced care with constant dignity",
         ],
         iconName: "BedDouble",
-        image: "/images/elderly-home-care.jpg",
+        image: "/images/bed-ridden-care.jpg",
+        imageAlt:
+          "Healthcare caregiver monitoring blood pressure and vitals at bedside",
       },
       {
         id: "baby-care",
@@ -180,14 +204,21 @@ export const siteConfig = {
         shortDescription:
           "Gentle, attentive newborn and infant care support for families at home.",
         fullDescription:
-          "Supportive home care for newborns and infants, helping parents with feeding routines, hygiene, bathing, and peaceful rest.",
-        careFocus: [
-          "Newborn bathing and hygiene routines",
-          "Feeding schedule support",
-          "Calm, attentive infant monitoring",
+          "Calm, caring home support for newborns, infants, and new mothers—helping families maintain hygienic baby routines, restful sleep habits, and attentive everyday infant care.",
+        whatItIncludes: [
+          "Gentle newborn sponge bathing and hygiene care",
+          "Support with feeding routines and burping comfort",
+          "Diaper changing, swaddling, and clean crib upkeep",
+          "Attentive temperature checks and peaceful sleep observation",
+        ],
+        benefits: [
+          "Helps new parents rest and recover with reliable home help",
+          "Keeps infant routines clean, calm, and consistent",
+          "Provides reassuring extra hands during the early months at home",
         ],
         iconName: "Baby",
         image: "/images/baby-care.jpg",
+        imageAlt: "Female nurse gently caring for a peaceful newborn baby",
       },
       {
         id: "diabetes-care",
@@ -195,14 +226,21 @@ export const siteConfig = {
         shortDescription:
           "Regular blood sugar tracking, timely medication reminders, and foot care support.",
         fullDescription:
-          "Consistent at-home diabetes monitoring and daily routine guidance to help patients maintain steady comfort and healthy habits.",
-        careFocus: [
-          "Regular blood sugar checking",
-          "Timely insulin & medication reminders",
-          "Daily diet and foot-care assistance",
+          "Consistent at-home diabetes monitoring and daily lifestyle support to help patients stay on track with blood sugar checks, meal timing, medication reminders, and skin and foot care.",
+        whatItIncludes: [
+          "Scheduled blood sugar checking using glucometer logs",
+          "Timely meal, hydration, and medication reminders",
+          "Daily skin inspection and gentle foot hygiene care",
+          "Blood pressure and general comfort monitoring",
+        ],
+        benefits: [
+          "Keeps daily blood sugar readings organized for doctor reviews",
+          "Helps seniors avoid missed doses or irregular routines",
+          "Encourages steady, comfortable daily habits at home",
         ],
         iconName: "Droplets",
-        image: "/images/elderly-home-care.jpg",
+        image: "/images/diabetes-care.jpg",
+        imageAlt: "Blood glucose meter testing for regular diabetes monitoring",
       },
       {
         id: "post-hospital-care",
@@ -210,14 +248,22 @@ export const siteConfig = {
         shortDescription:
           "Smooth transition from hospital discharge to safe, attentive recovery at home.",
         fullDescription:
-          "Structured post-discharge nursing care at home to help patients follow recovery plans, manage dressings, and regain strength peacefully.",
-        careFocus: [
-          "Post-discharge recovery monitoring",
-          "Dressing, injections & vitals checks",
-          "Comfortable rest and mobility assistance",
+          "Structured home nursing support following hospital discharge or surgery, helping patients transition smoothly from hospital beds to restful, well-supported recovery at home.",
+        whatItIncludes: [
+          "Regular B.P., temperature, and vitals monitoring",
+          "Clean wound dressing, injections, and catheter care",
+          "Timely medication reminders and nutrition assistance",
+          "Gentle assistance with sitting up and short walks",
+        ],
+        benefits: [
+          "Bridges the gap between hospital discharge and independent living",
+          "Supports steady recovery in a quiet, hygienic home setting",
+          "Keeps family members informed about daily recovery progress",
         ],
         iconName: "Hospital",
-        image: "/images/about-nursing-hands.jpg",
+        image: "/images/post-hospital-care.jpg",
+        imageAlt:
+          "Nurse checking blood pressure and supporting a recovering patient",
       },
       {
         id: "disability-care",
@@ -225,14 +271,21 @@ export const siteConfig = {
         shortDescription:
           "Respectful, patient-centered daily living assistance tailored to individual needs.",
         fullDescription:
-          "Supportive home care focused on preserving independence, safety, and everyday comfort for individuals living with physical disabilities.",
-        careFocus: [
-          "Safe transfer and mobility help",
-          "Personal hygiene and daily living support",
-          "Dignified, patient-paced assistance",
+          "Respectful, encouraging home support tailored to individuals living with mobility or physical challenges—helping make daily living safer, smoother, and more comfortable.",
+        whatItIncludes: [
+          "Safe wheelchair transfers and mobility assistance",
+          "Bathing, dressing, toileting, and hygiene support",
+          "Meal assistance and daily comfort routines",
+          "Gentle range-of-motion encouragement as advised",
+        ],
+        benefits: [
+          "Promotes independence and confidence at the patient's own pace",
+          "Creates a safer daily home environment for mobility needs",
+          "Supports family caregivers with dependable, respectful help",
         ],
         iconName: "Accessibility",
-        image: "/images/elderly-home-care.jpg",
+        image: "/images/disability-care.jpg",
+        imageAlt: "Nurse safely assisting a patient in a wheelchair",
       },
       {
         id: "wound-management-care",
@@ -240,14 +293,21 @@ export const siteConfig = {
         shortDescription:
           "Clean, attentive wound dressing and observation to support comfortable healing.",
         fullDescription:
-          "Hygienic dressing changes and careful skin and wound observation at home to support clean healing and reduce discomfort.",
-        careFocus: [
-          "Hygienic sterile dressing changes",
-          "Surgical and bedsore care routines",
-          "Regular monitoring of healing progress",
+          "Hygienic home wound dressing and skin care focused on keeping surgical incisions, pressure areas, and healing wounds clean, protected, and carefully observed.",
+        whatItIncludes: [
+          "Clean, gentle sterile dressing and bandage changes",
+          "Careful inspection of dressing cleanliness and skin comfort",
+          "Surgical stitch-site and bedsore hygiene routines",
+          "Coordination with family for follow-up updates",
+        ],
+        benefits: [
+          "Reduces uncomfortable travel to clinics just for dressing changes",
+          "Maintains clean, consistent dressing schedules at home",
+          "Supports comfortable, hygienic healing conditions",
         ],
         iconName: "Bandage",
-        image: "/images/about-nursing-hands.jpg",
+        image: "/images/wound-management-care.jpg",
+        imageAlt: "Clean sterile medical gauze for hygienic wound dressing care",
       },
       {
         id: "physiotherapy",
@@ -255,29 +315,22 @@ export const siteConfig = {
         shortDescription:
           "Guided home mobility exercises to restore strength, balance, and flexibility.",
         fullDescription:
-          "Supportive home physiotherapy sessions helping seniors and recovering patients rebuild strength, joint mobility, and everyday confidence.",
-        careFocus: [
-          "Gentle joint and muscle mobility work",
-          "Post-surgery and stroke movement support",
-          "Balance and walking confidence exercises",
+          "Supportive at-home mobility and physiotherapy sessions designed to help seniors and recovering patients improve joint flexibility, muscle strength, balance, and everyday movement confidence.",
+        whatItIncludes: [
+          "Gentle guided limb, shoulder, and knee mobility exercises",
+          "Post-hospital and post-fracture movement recovery support",
+          "Guided sitting, standing, and walking balance practice",
+          "Comfort-paced stretching tailored to patient stamina",
+        ],
+        benefits: [
+          "Eliminates tiring travel to outpatient therapy centers",
+          "Encourages steady movement progress in a comfortable room",
+          "Builds confidence for safer everyday mobility at home",
         ],
         iconName: "Activity",
         image: "/images/physiotherapy-care.jpg",
-      },
-      {
-        id: "ambulance-service",
-        title: "Ambulance Service",
-        shortDescription:
-          "Prompt patient transport coordination for safe hospital visits and transfers.",
-        fullDescription:
-          "Coordinated ambulance support in Chennai to assist families with safe, timely medical transport between home and healthcare facilities.",
-        careFocus: [
-          "Home-to-hospital transport coordination",
-          "Careful patient transfer support",
-          "Quick phone coordination via 24-hour desk",
-        ],
-        iconName: "Ambulance",
-        image: "/images/hero-nurse-elderly.jpg",
+        imageAlt:
+          "Physiotherapist guiding an elderly patient through gentle home exercises",
       },
     ] satisfies NursingServiceItem[],
   },
@@ -314,7 +367,8 @@ export const siteConfig = {
   },
   whyChooseUs: {
     heading: "Why Choose Us",
-    subtitle: "Trusted home nursing built around comfort, dignity, and attentive support",
+    subtitle:
+      "Trusted home nursing built around comfort, dignity, and attentive support",
     features: [
       {
         id: "compassionate-care",

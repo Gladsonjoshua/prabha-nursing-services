@@ -6,8 +6,8 @@
   --color-sky: #ddf2ff;
   --color-teal: #18b9b0;
   --color-ice: #f4faff;
-  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-script: var(--font-caveat), cursive;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
 }
 
 html {

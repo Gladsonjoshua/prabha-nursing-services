@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import "@fontsource/plus-jakarta-sans/400.css";
+import "@fontsource/plus-jakarta-sans/500.css";
+import "@fontsource/plus-jakarta-sans/600.css";
+import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/plus-jakarta-sans/800.css";
+import "@fontsource/caveat/600.css";
+import "@fontsource/caveat/700.css";
 import "./globals.css";
 import { siteConfig } from "@/config/siteConfig";
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-caveat",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: `${siteConfig.brand.name} | 24 Hour Home Nursing Care in Chennai`,
@@ -37,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${jakarta.variable} ${caveat.variable}`}>
+    <html lang="en">
       <body className="font-sans text-[#0F2942] bg-white antialiased selection:bg-[#18B9B0]/20 selection:text-[#073B78]">
         {children}
       </body>
